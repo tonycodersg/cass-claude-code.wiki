@@ -58,14 +58,17 @@ Common fixes:
 
 ## `git pull` in `~/.claude/plugins/cass` doesn't update commands
 
-If installed via marketplace, Claude Code loads from the marketplace cache — not from `~/.claude/plugins/cass`. Use:
+You have both a git clone **and** a marketplace install. The marketplace cache takes precedence and gets stuck on the version it was installed at.
+
+Fix — remove the marketplace entry so Claude Code loads from your clone:
 
 ```
-/plugin update cass@cass-marketplace
-/reload-plugins
+/plugin uninstall cass@cass-marketplace
 ```
 
-Or reinstall fresh (see above).
+Then restart Claude Code. From now on it loads from `~/.claude/plugins/cass` directly and `git pull` works as expected.
+
+**To avoid this:** pick one install method. Don't mix clone + marketplace. See [[Installation]].
 
 ---
 
