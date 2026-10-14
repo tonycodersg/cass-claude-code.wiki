@@ -1,0 +1,38 @@
+# Changelog
+
+Full changelog: [CHANGELOG.md](https://github.com/tonycodersg/cass-claude-code/blob/master/CHANGELOG.md)
+
+---
+
+## v0.8.3 — 2026-10-13
+- `/cass:eject` command — removes all repo-local cass config, undoes `/cass:init`. Pass `--hard` to also remove `.claude/commands/` overrides
+
+## v0.8.2 — 2026-10-13
+- `/cass:init` now checks prerequisites upfront (gh, uvx, git identity) — fails fast with exact fix commands
+
+## v0.8.1 — 2026-10-13
+- `/cass:doctor` shows installed cass version in report header
+
+## v0.8.0 — 2026-10-13
+- Post-PR callback hook — `/cass:pr` runs `.cass/hooks/scripts/post-pr.sh` after every PR (Slack, webhooks, Jira)
+- `/cass:customize hooks` scaffolds `post-pr.sh` stub
+
+## v0.7.0 — 2026-10-13
+- First hooks: `PreToolUse` blocks destructive git commands, `Stop` nudges commit on dirty tree, `UserPromptSubmit` injects workspace context
+- `/cass:commit` command
+- `/cass:customize` command
+- `.cass/` per-repo customization layer
+- PR template resolution order: `.cass/pr-template.md` → `.github/` → built-in fallback
+
+## v0.6.0 — 2026-07-25
+- `/cass:test` smoke test (13 checks)
+- `/cass:plan` accepts plain text or doc file
+- Mandatory Risks table and Technical Context in plans
+- `cass.projects` multi-project config in settings
+
+## v0.5.0 — 2026-07-09
+- `/cass:plan` — PO workflow with SA + planner agents
+- `/cass:dev-feat` — parallel worktree + SWE agent workflow
+- `/cass:pr` — worktree-aware PR creation
+- `/cass:review` — pr-reviewer agent
+- `/cass:clean-wt` — worktree cleanup
