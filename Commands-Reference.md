@@ -58,14 +58,22 @@ Accept a requirement as text or doc file. Spawns SA + planner agents to investig
 
 ## Dev Commands
 
-### `/cass:dev-feat [plan/ticket]`
+### `/cass:dev-feat [plan/ticket] [--god]`
 Read a plan or ticket, write an implementation plan, set up feature branch + worktree, spawn SWE agents.
 
 ```
 /cass:dev-feat docs/user-auth_2026-10-14.md
 /cass:dev-feat PROJ-123
 /cass:dev-feat #42
+/cass:dev-feat --god docs/user-auth_2026-10-14.md
 ```
+
+**`--god` mode** — fully autonomous after plan approval:
+1. SWE agents implement and create PRs
+2. `pr-reviewer` agent spawns automatically per PR
+3. P1 issues are fixed automatically
+4. Full review is posted as a GitHub PR comment
+5. Final report lists all PRs with review status
 
 ---
 
@@ -90,13 +98,25 @@ Create a PR from the current branch. Auto-detects base branch. Fires `.cass/hook
 ---
 
 ### `/cass:review [PR number or branch]`
-Spawns the pr-reviewer agent. Returns P1 / P2 / P3 findings.
+Spawns the pr-reviewer agent. Returns P1 / P2 / P3 findings, then lists all PR comment threads with their resolved/unresolved status.
 
 ```
 /cass:review
 /cass:review 42
 /cass:review feat/user-auth
 ```
+
+After the review findings, Step 5 fetches all GitHub review threads and shows:
+
+```
+#   File             Line  Author    Status        Preview
+1   src/auth.ts      42    reviewer  ✗ unresolved  "Check null case here…"
+2   src/utils.ts     18    reviewer  ✓ resolved    "Rename this variable…"
+
+2 unresolved · 1 resolved
+```
+
+If there are unresolved threads, offers to walk through them one by one — fix / dismiss / skip.
 
 ---
 

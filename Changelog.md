@@ -4,6 +4,17 @@ Full changelog: [CHANGELOG.md](https://github.com/tonycodersg/cass-claude-code/b
 
 ---
 
+## v0.9.0 — 2026-10-14
+- `/cass:dev-feat --god` — fully autonomous mode: SWE creates PR → pr-reviewer reviews + fixes P1s + posts GitHub comment automatically
+- `pr-reviewer` agent: posts review as GitHub PR comment after review; `--auto-post` skips the prompt
+- `/cass:review`: lists all PR comment threads with `✓ resolved` / `✗ unresolved` status; walks through unresolved threads one by one
+- `/cass:init` fix: replaced "press Enter" prompts with proper option pickers — prevents empty branch name corruption
+- Session ref in PRs now uses `git rev-parse --short HEAD` instead of the broken `CLAUDE_SESSION_ID`
+
+## v0.8.5 — 2026-10-14
+- `/cass:doctor` output format: `cass v{ver}  ✓ N passed  ⚠ N warnings  ✗ N failed` — version always on first line
+- Marketplace cache fix documented in README and Troubleshooting wiki
+
 ## v0.8.3 — 2026-10-13
 - `/cass:eject` command — removes all repo-local cass config, undoes `/cass:init`. Pass `--hard` to also remove `.claude/commands/` overrides
 
