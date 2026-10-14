@@ -12,6 +12,15 @@ The marketplace cache is on an old version. Reinstall fresh:
 
 Then fully restart Claude Code.
 
+**Still seeing the old version after reinstall?** The marketplace cache can persist across reinstalls. Full reset:
+
+1. Uninstall: `/plugin uninstall cass@cass-marketplace`
+2. Close and fully reopen Claude Code
+3. Reinstall: `/plugin install cass@cass-marketplace --global`
+4. `/reload-plugins`
+
+Verify with `/cass:doctor` — the version is shown on the first line of the output.
+
 ---
 
 ## `/cass:doctor` shows Serena MCP failed
