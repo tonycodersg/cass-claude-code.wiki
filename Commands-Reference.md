@@ -58,22 +58,30 @@ Accept a requirement as text or doc file. Spawns SA + planner agents to investig
 
 ## Dev Commands
 
-### `/cass:dev-feat [plan/ticket] [--god]`
+### `/cass:dev-feat [plan/ticket] [--god|--architect|--full]`
 Read a plan or ticket, write an implementation plan, set up feature branch + worktree, spawn SWE agents.
 
 ```
 /cass:dev-feat docs/user-auth_2026-10-14.md
 /cass:dev-feat PROJ-123
-/cass:dev-feat #42
-/cass:dev-feat --god docs/user-auth_2026-10-14.md
+/cass:dev-feat #42 --god
+/cass:dev-feat #42 --architect
+/cass:dev-feat #42 --full
 ```
 
-**`--god` mode** — fully autonomous after plan approval:
-1. SWE agents implement and create PRs
-2. `pr-reviewer` agent spawns automatically per PR
-3. P1 issues are fixed automatically
-4. Full review is posted as a GitHub PR comment
-5. Final report lists all PRs with review status
+All three autonomous modes are zero human touch — no plan approval, no prompts. All post results back to the original ticket (Jira or GitHub).
+
+| Flag | Plan by | SA reviews plan | Fix-review loop | Ticket comment |
+|---|---|---|---|---|
+| `--god` | SWE | — | — | ✓ |
+| `--architect` | SWE | ✓ before code | — | ✓ |
+| `--full` | SWE | ✓ before code | ✓ max 3x | ✓ |
+
+**`--god`** — SWE writes plan → implements → PR → pr-reviewer fixes P1s + posts GitHub comment → comments on ticket.
+
+**`--architect`** — SA reviews plan first, applies Architecture Notes, posts approved plan to ticket → then `--god` flow.
+
+**`--full`** — `--architect` + after PR: pr-reviewer reviews → SWE fixes P1+P2 → re-review, up to 3 cycles. Final review posted when clean.
 
 ---
 

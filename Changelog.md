@@ -4,6 +4,13 @@ Full changelog: [CHANGELOG.md](https://github.com/tonycodersg/cass-claude-code/b
 
 ---
 
+## v0.9.1 — 2026-10-16
+- `--god` mode: fully autonomous, zero human touch — SWE writes plan itself, implements, creates PR, pr-reviewer fixes P1s + posts comment, comments on original Jira/GitHub ticket
+- `--architect` mode: SA reviews plan before any code is written, applies Architecture Notes, posts approved plan to ticket, then implements
+- `--full` mode: `--architect` + fix-review loop (pr-reviewer → SWE fixes P1+P2 → re-review, max 3 cycles) → final review posted when clean
+- `sa` agent: new `--plan-review` flag for autonomous plan review, outputs `PLAN_STATUS: approved/rework`
+- `pr-reviewer` agent: new `--full-mode` flag for loop-friendly review, outputs `REVIEW_STATUS: clean/issues`
+
 ## v0.9.0 — 2026-10-14
 - `/cass:dev-feat --god` — fully autonomous mode: SWE creates PR → pr-reviewer reviews + fixes P1s + posts GitHub comment automatically
 - `pr-reviewer` agent: posts review as GitHub PR comment after review; `--auto-post` skips the prompt
