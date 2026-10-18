@@ -3,11 +3,26 @@
 ## Setup
 
 ### `/cass:init [project-name]`
-Initialise a project. Checks prerequisites, creates `.cass/` templates, saves project config, wires git commit template. Optionally sets up `cass-bot` GitHub App so agent comments post under a bot identity instead of your personal account.
+Wizard-style project setup. Checks prerequisites, then asks all setup questions in one go — each with a recommendation and description. Confirms the full config before touching anything, then executes silently.
 
 ```
+/cass:init
 /cass:init my-app
 ```
+
+**Questions asked upfront:**
+
+| # | Question | Recommended |
+|---|---|---|
+| 1 | Project name | repo folder name |
+| 2 | Main branch | `staging` |
+| 3 | Worktree path | `../<repo>-agent-works` |
+| 4 | PR template | cass default |
+| 5 | cass-bot GitHub App | set up |
+| 6 | Playwright CI workflow | add |
+| 7 | Post-PR hook | skip |
+
+After answering, shows a confirmation summary — user confirms or starts over. Then runs everything silently and prints a final report.
 
 Safe to re-run — merges config, skips existing files.
 
