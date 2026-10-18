@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tonycodersg/cass-claude-code/master/assets/logo.svg" width="100" alt="cass logo" />
+  <img src="https://raw.githubusercontent.com/tonycodersg/cass-claude-code/master/assets/logo.png" width="100" alt="cass logo" />
 </p>
 
 # cass — Claude Code Plugin
