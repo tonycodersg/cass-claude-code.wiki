@@ -3,7 +3,7 @@
 ## Setup
 
 ### `/cass:init [project-name]`
-Initialise a project. Checks prerequisites, creates `.cass/` templates, saves project config, wires git commit template.
+Initialise a project. Checks prerequisites, creates `.cass/` templates, saves project config, wires git commit template. Optionally sets up `cass-bot` GitHub App so agent comments post under a bot identity instead of your personal account.
 
 ```
 /cass:init my-app
