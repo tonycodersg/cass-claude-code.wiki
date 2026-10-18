@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tonycodersg/cass-claude-code/master/assets/logo.svg" width="100" alt="cass logo" />
+</p>
+
 # cass — Claude Code Plugin
 
 > A global plugin that brings a structured **plan → build → review** pipeline to any project.
